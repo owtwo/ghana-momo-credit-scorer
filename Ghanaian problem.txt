@@ -1,0 +1,7 @@
+Credit Scoring for Informal Sector Workers (Fintech)
+
+Problem: Over 80% of Ghana's workforce operates informally without standard credit histories, limiting access to bank loans.
+
+ML Solution: Use XGBoost on alternative data—Mobile Money (MoMo) transaction frequencies, airtime purchases, and utility payment regularity—to generate a creditworthiness score.
+
+Streamlit Interface: A dashboard where microfinance officers input simulated financial metrics to instantly generate risk scores and suggested loan ceilings.

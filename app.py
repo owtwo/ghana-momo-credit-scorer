@@ -53,19 +53,16 @@ with col2:
         
         # Predict probability
         prob_good = model.predict_proba(input_data)[0][1]
-        score = int(prob_good * 850)  # Map to standard 300-850 credit score range
-        
+        score = int(300 + prob_good * 550)  # Map to standard 300-850 credit score range
+
+        #single approve / reject cut at the median applicant score
+        APPROVE_CUTOFF = 515
         # Determine loan parameters
-        if score >= 650:
+        if score >= APPROVE_CUTOFF:
             status = "APPROVED"
             color = "green"
             max_loan = min(momo_vol * 1.5, 15000)
             rec_interest = "18% - 22% per annum"
-        elif score >= 520:
-            status = "CONDITIONAL APPROVAL"
-            color = "orange"
-            max_loan = min(momo_vol * 0.6, 5000)
-            rec_interest = "24% - 28% per annum"
         else:
             status = "REJECTED"
             color = "red"
@@ -76,8 +73,6 @@ with col2:
         
         if status == "APPROVED":
             st.success(f"**Decision:** {status}")
-        elif status == "CONDITIONAL APPROVAL":
-            st.warning(f"**Decision:** {status}")
         else:
             st.error(f"**Decision:** {status}")
 
