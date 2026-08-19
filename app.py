@@ -6,7 +6,7 @@ import streamlit as st
 
 # Page layout setup
 st.set_page_config(
-    page_title="Accra CreditScore AI",
+    page_title="Ghana CreditScore AI",
     page_icon="💳",
     layout="wide"
 )
